@@ -27,6 +27,8 @@ def render(destination=DESTINATION):
         data = src.read()
     if not data.startswith(b"\xff\xd8"):
         raise ValueError("exhibit.jpg is not a JPEG image")
+    if len(data) > 1048576:
+        raise ValueError("exhibit.jpg exceeds the 1 MiB gate cap")
     with open(destination, "wb") as out:
         out.write(data)
     return len(data)
